@@ -1,6 +1,6 @@
 class Solution:
     def videoStitching(self, clips: list[list[int]], time: int) -> int:
-        clips.sort(key=lambda x: (x[0]))
+        clips.sort()
         i = 0
         current_end = 0
         max_end = 0
