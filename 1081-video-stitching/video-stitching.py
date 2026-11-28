@@ -10,7 +10,7 @@ class Solution:
             if i == len(clips) or clips[i][0] > current_end: 
                 return -1
             
-            max_end = current_end 
+            # max_end = current_end 
 
             while i < len(clips) and clips[i][0] <= current_end: 
                 max_end = max(max_end, clips[i][1])
