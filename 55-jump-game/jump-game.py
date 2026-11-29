@@ -1,10 +1,12 @@
 class Solution:
-    def canJump(self, nums: List[int]) -> bool:
-        goal = len(nums) - 1
-        for i in range(len(nums) - 2, -1, -1):
-            if i + nums[i] >= goal:
-                goal = i
-        return goal == 0
+    def canJump(self, nums: list[int]) -> bool:
+        max_end = 0
 
-
+        for i, jump in enumerate(nums): 
+            if i > max_end:
+                return False 
+            
+            max_end = max(max_end, i + jump)
+        return True
+            
         
