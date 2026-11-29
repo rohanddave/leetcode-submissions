@@ -12,34 +12,10 @@ class Solution:
                     col[j].append((i, j))
         
         res = 0
-        visited = set()
-
-        def get_count(i, j): 
-            q = collections.deque([(i, j)])
-            visited.add((i, j))
-            count = 0
-
-            while q: 
-                r, c = q.popleft() 
-                count += 1
-
-                for nei_r, nei_c in row[r]:
-                    if (nei_r, nei_c) not in visited:
-                        q.append((nei_r, nei_c))
-                        visited.add((nei_r, nei_c))
-                
-                for nei_r, nei_c in col[c]:
-                    if (nei_r, nei_c) not in visited:
-                        q.append((nei_r, nei_c))
-                        visited.add((nei_r, nei_c))
-            return count
 
         for i in range(m): 
             for j in range(n):
-                if grid[i][j] == 1 and (i, j) not in visited: 
-                    count = get_count(i, j)
-                    if count > 1:
-                        res += count
-        
+                if grid[i][j] == 1 and (len(row[i]) > 1 or len(col[j]) > 1):
+                    res += 1
 
         return res
